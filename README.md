@@ -1,18 +1,32 @@
-# Graph RAG Navigator
+# graph-rag-navigator
 
-[![CI](https://github.com/txltedxgod/graph-rag-navigator/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/graph-rag-navigator/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
+[English](README.md) · [Українська](README.uk.md)
 
-Knowledge Graph-enhanced RAG engine in Python 3.11+ combining entity linking, diamond-safe multi-hop traversal, PageRank centrality, shortest-path reasoning, and FastAPI REST endpoints.
+In-memory property Knowledge Graph and GraphRAG REST API (**FastAPI**, `graph_rag/api.py`) supporting cycle-safe `multi_hop_search`, BFS `shortest_path`, iterative `pagerank_centrality`, and `subgraph_query`.
 
-## Features
-- **Diamond & Cycle-Safe Traversal** (`multi_hop_search`): Path-scoped cycle detection preserves parallel DAG branches without skipping valid multi-hop routes.
-- **GraphRAG Subgraph Querying** (`subgraph_query`): Links query entities via lexical + PageRank signals, expands bidirectional k-hop neighborhoods, and extracts connecting shortest paths.
-- **REST API**: `/health`, `POST /api/v1/triples`, `POST /api/v1/traverse`, `POST /api/v1/query`, `GET /api/v1/path`, `GET /api/v1/stats`.
+---
 
-## Testing
+## Quick Start
+
 ```bash
+pip install -r requirements.txt
+uvicorn graph_rag.api:app --host 0.0.0.0 --port 8000
+```
+
+### Docker Compose
+
+```bash
+docker compose up --build
+```
+
+## Testing & Linting
+
+```bash
+pip install -r requirements.txt pytest ruff httpx
 ruff check .
 pytest -v tests/
 ```
+
+## License
+
+[MIT](LICENSE)
